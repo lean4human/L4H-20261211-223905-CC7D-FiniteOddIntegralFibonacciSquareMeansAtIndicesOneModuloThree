@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero and one fail the strict bound. Two and every other even length fail the oddness condition.",
+      "clause": "length-domain",
+      "conclusion": "Exactly the lengths in this domain are eligible to contribute to the finite set when they meet the divisibility condition.",
+      "definitions": "Odd is the ordinary arithmetic predicate on a natural number, and the strict inequality expresses the source threshold.",
+      "dependencies": "Natural order and the Mathlib predicate for odd numbers give the length constraints in the statement.",
+      "hypotheses": "Both the inequality and parity are conjuncts in the set membership condition, just as the paper restricts lengths to odd positive integers greater than one.",
+      "nonvacuity": "Three is a natural length satisfying the bound and parity before the square mean condition is tested.",
+      "quantifiers": "The set ranges over all natural lengths, with membership checking the strict lower bound and odd parity for each length.",
+      "scope_and_credit": "The shared lower bound and oddness condition are printed immediately below both items of Mandal and Mohan’s conjecture on page three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero supplies the initial value zero. The summation begins at index one, whose Fibonacci value is one.",
+      "clause": "fibonacci-recurrence",
+      "conclusion": "The Fibonacci values used in the Lean sum agree with those defined on page one of the paper.",
+      "definitions": "The sequence starts with zero and one and each following term adds its two predecessors. This is the sequence denoted by Nat.fib.",
+      "dependencies": "Mathlib supplies the natural number Fibonacci function with the stated initial values and recurrence.",
+      "hypotheses": "The recurrence applies at each integer index at least zero. The summation visits only positive indices, so its terms lie within that domain.",
+      "nonvacuity": "At every eligible length the term at the first summation index is the square of the Fibonacci value one.",
+      "quantifiers": "The source recurrence applies at every nonnegative index, which is the full index domain of Lean’s natural number Fibonacci function.",
+      "scope_and_credit": "The recurrence comes from page one and is used for the second item of the conjecture on page three of Mandal and Mohan’s paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first summation index the sequence index is one. At the last it is three times the length minus two.",
+      "clause": "indexed-square-sum",
+      "conclusion": "The inclusive finite sum is exactly the numerator in the square mean displayed in the second item.",
+      "definitions": "For each summand, triple the summation index and subtract two to get the Fibonacci index. Square the Fibonacci value at that index.",
+      "dependencies": "Mathlib supplies the closed natural interval, its finite sum, natural exponentiation and the Fibonacci function.",
+      "hypotheses": "The summation index is at least one, so natural subtraction by two leaves an index at least one and agrees with ordinary integer subtraction.",
+      "nonvacuity": "Every admissible length gives a nonempty sum whose first term is one, so the numerator is positive.",
+      "quantifiers": "For each allowed length the index ranges over every integer from one through that length, including the first and last terms.",
+      "scope_and_credit": "The index progression one, four, seven and onward is printed in Mandal and Mohan’s second item. The first item starts at index two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The denominator is nonzero on the whole domain and the witness cannot be zero because the sum is positive.",
+      "clause": "positive-integrality",
+      "conclusion": "A positive natural value of the mean yields the divisibility witness. A divisibility witness gives that same mean as a positive integer.",
+      "definitions": "The original mean divides the exact integer square sum by its positive length. Page seven defines the natural numbers as the positive integers.",
+      "dependencies": "The equivalence uses the definition of natural divisibility and the cancellation law for an exact quotient by a positive integer.",
+      "hypotheses": "The strict lower bound makes the divisor positive. The first summand is one and the other summands are nonnegative, so the sum is positive.",
+      "nonvacuity": "The quotient and the divisibility test are defined, for example at the admissible length three.",
+      "quantifiers": "For every eligible length the integrality and divisibility tests are equivalent for that particular finite sum.",
+      "scope_and_credit": "The authors state positive integrality in the second item. The frozen manuscript also writes the equivalent divisibility test.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length one is excluded. Odd composite lengths beyond the range of the authors’ computation remain in the domain.",
+      "clause": "finiteness",
+      "conclusion": "The assertion is that the set of qualifying lengths is finite, which allows zero or any finite number of qualifying lengths.",
+      "definitions": "Set.Finite applies to the comprehension with the three membership conditions, namely the strict bound, oddness and divisibility.",
+      "dependencies": "The target uses Mathlib set finiteness. Theorem One dot Eight gives the partial result for odd primes, and the reported search has a finite range.",
+      "hypotheses": "The eligible length range contains odd primes and odd composite numbers greater than one and carries no upper bound.",
+      "nonvacuity": "The eligible length domain is infinite, while the conjecture concerns the finite subset that may satisfy divisibility.",
+      "quantifiers": "The statement asserts finiteness of the full set of qualifying odd positive lengths greater than one, over the entire unbounded domain.",
+      "scope_and_credit": "The finite-set conclusion is the shared closing line of Conjecture One dot Nine as applied to the separately printed second item of Sagar Mandal and Mohan.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "180167d270871527ba614cd10bd586b8ca88078eff8976426bbbea60ab836705",
+  "repository": "lean4human/L4H-20261211-223905-CC7D-FiniteOddIntegralFibonacciSquareMeansAtIndicesOneModuloThree",
+  "reviewer_operation": "site-review-i7awK2bfIdH-2KUFQqP88y8_N2dpOEn1Q7-pc9Cjojs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Page three of the first arXiv version prints the two means as separately numbered items with a shared finiteness clause. The frozen manuscript and Lean target account for the second item in full, including the odd positive lengths strictly greater than one, the closed summation interval, the Fibonacci square at triple the summation index minus two, and positive integrality expressed by exact divisibility. Page one supplies the Fibonacci recurrence, and page seven fixes the positive-natural convention. Sagar Mandal and Mohan introduce the conjecture directly in the preceding paragraph.",
+  "source_digest": "9d8b2746db1a8fc7a5b20bfb8058bd3da442e37007453802539b6a12b0dac522",
+  "target_id": "proposition"
+}
