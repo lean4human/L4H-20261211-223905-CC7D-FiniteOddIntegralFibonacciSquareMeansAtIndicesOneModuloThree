@@ -24,6 +24,30 @@
           "value": "从下标一、四、七依次取斐波那契数并求平方均值。在大于一的奇数长度中，使该均值为整数的长度只有有限多个。"
         }
       },
+      "review": {
+        "boundary_cases": "Length one is excluded even though its mean is one. Length three is the first odd length within the domain. At each permitted length the summation includes both endpoints.",
+        "correspondence": {
+          "conclusion": "The collection of eligible lengths with an integral square mean is finite. Lean states the same conclusion using natural number divisibility of the square sum by the length.",
+          "correspondence": "The square sum contains a term equal to one, and the length is positive. Therefore its mean is a positive natural number exactly when the length divides the sum.",
+          "definitions": "Page one gives the two initial Fibonacci values and the recurrence. Page seven uses the positive natural numbers. The first summation index contributes the square of the first Fibonacci number.",
+          "hypotheses": "The length is an odd positive integer strictly greater than one. Each summation index is a natural number in the closed interval from one to the length.",
+          "reviewer": "site-review-i7awK2bfIdH-2KUFQqP88y8_N2dpOEn1Q7-pc9Cjojs",
+          "scope": "The target covers the second item as independently printed within Conjecture One dot Nine. Its first item has a separate sum at indices two, five, eight, and so on.",
+          "source_statement": "The second displayed item on page three of the first arXiv version applies the shared finiteness clause to odd positive lengths greater than one with an integral square mean at indices one, four, seven, and so on."
+        },
+        "dependencies": "The target uses Mathlib natural numbers, the Fibonacci sequence, finite interval sums, divisibility and set finiteness. The source theorem on odd primes and the bounded computation motivate the conjecture.",
+        "domains": "Lean uses natural numbers for both the length and the summation indices. The length bound excludes zero and one, and the lower summation limit keeps every Fibonacci index positive.",
+        "evidence": {
+          "audit_sha256": "98f621566643cd8513bd2f5e2b4cf5aeb772ef9fa7575ebb7f707390bd67cdf6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "180167d270871527ba614cd10bd586b8ca88078eff8976426bbbea60ab836705"
+        },
+        "nonvacuity": "Length three meets the length and parity hypotheses. A finite solution set may be empty, as allowed by the wording of the conjecture.",
+        "preparer": "site-publication-d924f7069b1566fe355e1afbe76978355b13ba77",
+        "reviewer": "site-review-i7awK2bfIdH-2KUFQqP88y8_N2dpOEn1Q7-pc9Cjojs",
+        "source_sha256": "9d8b2746db1a8fc7a5b20bfb8058bd3da442e37007453802539b6a12b0dac522",
+        "target_digest": "5b42a66b3ddeca8dc08bf26bf695693b88a24f212220ceee11cbee7cdc42849f"
+      },
       "source": {
         "authors": [
           "Sagar Mandal",
@@ -35,7 +59,7 @@
         "revision": "d924f7069b1566fe355e1afbe76978355b13ba77",
         "sha256": "9d8b2746db1a8fc7a5b20bfb8058bd3da442e37007453802539b6a12b0dac522"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5b42a66b3ddeca8dc08bf26bf695693b88a24f212220ceee11cbee7cdc42849f"
     }
   }
